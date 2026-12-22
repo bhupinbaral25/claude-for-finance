@@ -45,10 +45,10 @@ Claude can answer differently each time. A pass here means that it worked in our
 | Agent builder | An agent that lists dates in contracts | Pass. The new agent changed no files. |
 | Find my patterns | First part of the interview only | Asked one question at a time and changed nothing. We did not reach the final ranking. |
 | Check a Skill prompt | | Not tested |
-| New-Client.bat | | Not tested on Windows yet |
+| New-Client.bat | First run, second run, new month and wrong input, on a Windows computer | Pass. The second run changed nothing. |
 
 ## Not tested
 
-- The steps on a Windows computer
+- The lesson steps on a Windows computer. Only the folder script was tested there.
 - Claude for Excel, connected apps and scheduled tasks. We compared these steps with the official help pages only.
 - Large files, such as hundreds of bills

@@ -4,9 +4,9 @@ Double-click one file, type a client code and a month, and Windows makes a tidy 
 
 [Download New-Client.bat](downloads/New-Client.bat){ .md-button .md-button--primary download="New-Client.bat" }
 
-!!! warning "Not yet tested on Windows"
+!!! success "Tested on Windows"
 
-    This script was written and checked on a Mac, so it has not been run on a Windows computer yet. Try it first in an empty practice folder. Run the [four tests](#test-it-first) below before you use it for real work.
+    The script passed four automatic tests on a Windows computer: first run, second run, new month and wrong input. Still try it first in an empty practice folder with the [four tests](#test-it-first) below.
 
 ## Use it
 
