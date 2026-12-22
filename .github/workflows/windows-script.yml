@@ -1,0 +1,44 @@
+name: Test the folder script on Windows
+on:
+  push:
+    paths: ["library/script/**", "docs/downloads/New-Client.bat", ".github/workflows/windows-script.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the script four ways
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $w = Join-Path $env:RUNNER_TEMP 'My Work & Files'; New-Item -ItemType Directory $w | Out-Null
+          Copy-Item docs/downloads/New-Client.bat $w; Set-Location $w
+          function Run($answers) {
+            [IO.File]::WriteAllText("$w\in.txt", (($answers + '' + '') -join "`r`n") + "`r`n")
+            $out = cmd /c '"New-Client.bat" < in.txt' 2>&1 | Out-String; Write-Host $out; $out
+          }
+          function Need($ok, $what) { if (-not $ok) { throw "FAILED: $what" }; Write-Host "ok: $what" }
+          $c = "$w\Firm\Client-A"
+          $o = Run @('Client-A', '2083-09')
+          foreach ($d in '01_Original\2083-09\Bills','01_Original\2083-09\Bank','01_Original\2083-09\Other','02_Working','03_Versions','04_Documents','05_Final','.claude\settings.json','CLAUDE.md','STATUS.md','CHANGELOG.md','..\_Reference') { Need (Test-Path "$c\$d") "first run made $d" }
+          $s = Get-Content "$c\.claude\settings.json" -Raw | ConvertFrom-Json
+          Need ($s.permissions.defaultMode -eq 'default') 'settings.json can be read'
+          Need ((Get-Content "$c\CLAUDE.md" -Raw) -match '\[type of business\]') 'CLAUDE.md is complete'
+          Add-Content "$c\CLAUDE.md" 'my own line'; Set-Content "$c\02_Working\mine.txt" 'keep'
+          $before = Get-ChildItem $c -Recurse -File -Force | Get-FileHash | ForEach-Object { $_.Path + $_.Hash }
+          $o = Run @('Client-A', '2083-09')
+          $after = Get-ChildItem $c -Recurse -File -Force | Get-FileHash | ForEach-Object { $_.Path + $_.Hash }
+          Need (-not (Compare-Object $before $after)) 'second run changed nothing'
+          $o = Run @('Client-A', '2083-10')
+          $after = Get-ChildItem $c -Recurse -File -Force | Get-FileHash | ForEach-Object { $_.Path + $_.Hash }
+          Need (Test-Path "$c\01_Original\2083-10\Bills") 'new month was added'
+          Need (-not (Compare-Object $before $after)) 'new month changed no file'
+          $o = Run @('Client A!', 'A&B', '..\x', '', 'CON', 'Client-B', '2083/09', '2083-09')
+          Need (([regex]::Matches($o, 'Sorry')).Count -eq 6) 'wrong input was explained six times'
+          Need (Test-Path "$w\Firm\Client-B\01_Original\2083-09\Bills") 'worked after wrong input'
+          Need ((Get-ChildItem "$w\Firm" -Directory).Count -eq 3) 'no extra folders'
+          exit 0

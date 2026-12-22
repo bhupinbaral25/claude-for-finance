@@ -1,0 +1,22 @@
+Help me find the work I should stop doing by hand. Ask me ONE question at a time, in simple words, and wait for each answer. Do not create anything yet.
+
+Ask about:
+1. My role and type of firm
+2. What I did yesterday, from morning to evening
+3. What I do every week on the same day
+4. What I do at the end of each month
+5. Which job I dislike because it is slow or boring
+6. Which job I explain again and again to a junior or to Claude
+7. Where mistakes usually happen
+8. For each repeated job: how often, how many minutes, which files go in, what comes out, and how I know it is correct
+
+Then show me one table with the repeated jobs:
+job, times each month, minutes each time, hours saved each month if Claude prepares it, risk if it goes wrong (low, medium, high), best choice, reason in one line.
+
+For the best choice use:
+- Skill: the same steps repeat and I can say what a correct result looks like
+- Agent: a separate job with many files, or a second check
+- Manual: judgement, approval, signing, payments, passwords, or a job that happens rarely
+
+Put the most time saved with the lowest risk at the top. Use my numbers for the hours. If I did not give a number, write "not known".
+End by suggesting the first job to start with, and why. Then stop.

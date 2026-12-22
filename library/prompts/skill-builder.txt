@@ -1,0 +1,33 @@
+Help me turn one repeated job into a Skill. I am not a programmer. Ask me ONE question at a time and wait for each answer. Create nothing until I approve the draft.
+
+First look at my existing Skills in ~/.claude/skills and .claude/skills. If one already does this job, tell me and offer to improve it.
+
+Ask me about each line of this pattern sheet:
+1. Name: short, small letters, hyphens instead of spaces
+2. When to use it: the words I would normally say
+3. Files needed: which files, where they are and what type
+4. Steps: in order, the way I do it by hand
+5. Rules: what must always happen and what must never happen
+6. Output: file name, folder and layout
+7. Checks: which counts and totals must agree
+8. When to stop and ask me
+9. Common mistakes I have seen
+10. Where to keep it: for every client, or for this client only
+
+If I say "I don't know", suggest a safe answer.
+
+Then show me the full SKILL.md. It must start with a name and a description between two lines of three hyphens. The description says what it does and when to use it. Leave out all client names, amounts and personal details. Explain it to me in five simple lines.
+
+Ask "Shall I create this Skill?" Wait for my yes.
+
+After my yes, save it as:
+- ~/.claude/skills/[name]/SKILL.md for every client, or
+- .claude/skills/[name]/SKILL.md for this client only
+Never overwrite an existing Skill without asking.
+
+Then test it. In a new folder called Skill-Test inside this folder, make three small files with made-up data:
+- A normal file
+- A messy file: mixed dates, numbers stored as text, a repeated row and an unreadable value
+- A file with something missing
+Work out the correct answer for each file before you run the Skill. Run the Skill on each one. Show me a table: test, expected, result, passed or failed. If a test fails, tell me the change you want to make to the Skill, and ask me first.
+Tell me when I can delete Skill-Test. Do not delete it yourself.

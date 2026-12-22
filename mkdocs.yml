@@ -1,0 +1,119 @@
+site_name: Claude for Finance
+site_description: A simple guide to using Claude and Claude Code for finance work
+site_url: https://bhupinbaral25.github.io/claude-for-finance/
+repo_url: https://github.com/bhupinbaral25/claude-for-finance
+repo_name: claude-for-finance
+theme:
+  name: material
+  language: en
+  font: false
+  icon:
+    logo: material/folder-check-outline
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-night, name: Change to dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-sunny, name: Change to light mode}
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.keys
+  - pymdownx.highlight: {anchor_linenums: false, use_pygments: true}
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed: {alternate_style: true}
+  - pymdownx.tasklist: {custom_checkbox: true, clickable_checkbox: true}
+  - pymdownx.snippets: {base_path: [library], check_paths: true}
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+extra_css: [stylesheets/site.css, stylesheets/motion.css]
+extra_javascript: [assets/gsap.min.js, javascripts/motion-scenes.js, javascripts/motion.js]
+validation:
+  nav: {omitted_files: warn, not_found: warn, absolute_links: warn}
+  links: {not_found: warn, anchors: warn, absolute_links: warn, unrecognized_links: warn}
+nav:
+  - Home: index.md
+  - Start:
+      - Start here: start-here.md
+      - Master blueprint: blueprint.md
+      - Folder script: folder-script.md
+      - Bills walkthrough: bills-walkthrough.md
+  - Copy and use:
+      - Prompt library: prompts.md
+      - Skills: skills.md
+      - Templates: templates.md
+      - Excel guide: excel-guide.md
+  - Skills and agents:
+      - Skill or agent?: skills-agents/skill-or-agent.md
+      - See the pattern, then write the Skill: skills-agents/pattern-to-skill.md
+      - Bringing Skills in: skills-agents/bringing-skills-in.md
+      - Skill ideas: skills-agents/skill-ideas.md
+      - Build your first agent: skills-agents/first-agent.md
+      - Ready agents: skills-agents/ready-agents.md
+      - Several agents working together: skills-agents/agents-together.md
+      - Test results: skills-agents/tests.md
+  - Claude course:
+      - claude-course/index.md
+      - Before day 1: claude-course/before-day-1.md
+      - "Day 1. Set up Claude and hand over one small job": claude-course/day-01.md
+      - "Day 2. Protect client information": claude-course/day-02.md
+      - "Day 3. Write a request that works the first time": claude-course/day-03.md
+      - "Day 4. Keep one project per client": claude-course/day-04.md
+      - "Day 5. Review 1": claude-course/day-05.md
+      - "Day 6. Turn PDFs and photos into an Excel table": claude-course/day-06.md
+      - "Day 7. Save the method as a Skill": claude-course/day-07.md
+      - "Day 8. Use Claude inside Excel": claude-course/day-08.md
+      - "Day 9. Connect a folder": claude-course/day-09.md
+      - "Day 10. Review 2": claude-course/day-10.md
+      - "Day 11. Match two lists": claude-course/day-11.md
+      - "Day 12. Fill your report template": claude-course/day-12.md
+      - "Day 13. Letters, notes and working papers": claude-course/day-13.md
+      - "Day 14. Ask questions to long documents": claude-course/day-14.md
+      - "Day 15. Review 3": claude-course/day-15.md
+      - "Day 16. Turn a sheet into a report or slides": claude-course/day-16.md
+      - "Day 17. Connect email and schedule a task": claude-course/day-17.md
+      - "Day 18. Final project": claude-course/day-18.md
+      - Excel and connected folders: claude-course/excel-and-folders.md
+  - Claude Code course:
+      - claude-code-course/index.md
+      - "Day 1. Install it and have a first conversation": claude-code-course/day-01.md
+      - "Day 2. Build one folder per client": claude-code-course/day-02.md
+      - "Day 3. Write CLAUDE.md so you stop repeating yourself": claude-code-course/day-03.md
+      - "Day 4. Change numbers in an Excel sheet": claude-code-course/day-04.md
+      - "Day 5. Make versions and change reports automatic": claude-code-course/day-05.md
+      - "Day 6. Review 1, then formulas": claude-code-course/day-06.md
+      - "Day 7. Get printing right without trial and error": claude-code-course/day-07.md
+      - "Day 8. Run a full client job": claude-code-course/day-08.md
+      - "Day 9. Review 2, when Claude gets it wrong": claude-code-course/day-09.md
+      - "Day 10. Final project": claude-code-course/day-10.md
+      - "Day 11. Find your patterns": claude-code-course/day-11.md
+      - "Day 12. Build a Skill and an agent": claude-code-course/day-12.md
+      - "Day 13. Run a small team": claude-code-course/day-13.md
+  - Help:
+      - I forgot how to: i-forgot.md
+      - When something goes wrong: when-something-goes-wrong.md
+      - Data security: security.md

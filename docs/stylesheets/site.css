@@ -1,0 +1,35 @@
+/* Auditor's working paper: bottle green, pale ledger bands, red pencil for warnings. */
+:root, [data-md-color-scheme="default"] {
+  --md-primary-fg-color: #14523f; --md-primary-fg-color--light: #2f7a61; --md-primary-fg-color--dark: #0d3b2d; --md-primary-bg-color: #fff; --md-primary-bg-color--light: #d8e8df;
+  --md-accent-fg-color: #1d6fa5; --md-accent-fg-color--transparent: #1d6fa51a; --md-typeset-a-color: #14614a;
+  --band: #edf5ef; --line: #c9dccf; --paper: #fff; --ink: #1c2b26; --soft: #56675f; --pencil: #b9332a; --pencil-bg: #fbeceb; --yel: #fff1a8; --blue: #1d5f91; --blue-bg: #e6f0f8; --win: #f6f9f7;
+}
+[data-md-color-scheme="slate"] {
+  --md-hue: 160; --md-primary-fg-color: #14523f; --md-primary-bg-color: #fff; --md-accent-fg-color: #7cc0ec; --md-typeset-a-color: #83d1b1; --md-default-bg-color: #121c18; --md-code-bg-color: #1b2923;
+  --band: #1b2a24; --line: #34493f; --paper: #17231e; --ink: #e4eee9; --soft: #a3b6ad; --pencil: #ff9a90; --pencil-bg: #40221f; --yel: #5c5017; --blue: #9accee; --blue-bg: #1b3345; --win: #1d2b25;
+}
+body, .md-typeset, input { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif; }
+code, pre, kbd { font-family: "Cascadia Mono", Consolas, Menlo, monospace !important; }
+.md-typeset { font-size: .82rem; line-height: 1.65; }
+.md-typeset h1 { color: var(--ink); font-weight: 650; letter-spacing: -.015em; font-size: 1.9rem; line-height: 1.2; text-wrap: balance; }
+.md-typeset h2 { font-weight: 650; font-size: 1.3rem; margin-top: 2.2em; }
+.md-typeset h3 { font-weight: 650; }
+/* Prompts wrap, so that a long line can be read without scrolling. */
+.md-typeset .language-text pre > code, .md-typeset .language-markdown pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.md-typeset .language-text pre > code { font-family: inherit !important; font-size: .78rem; line-height: 1.6; background: var(--blue-bg); padding-right: 3rem; }
+.md-typeset table:not([class]) { font-size: .74rem; border-color: var(--line); }
+.md-typeset table:not([class]) tbody tr:nth-child(odd) { background: var(--band); }
+.md-typeset table:not([class]) th { min-width: 5rem; }
+.md-typeset table:not([class]) code { word-break: normal; overflow-wrap: anywhere; }
+.md-typeset details > .highlight pre { max-height: 30rem; }
+/* Home: a ledger of doors, not cards. */
+.md-typeset .doors { border-top: 2px solid var(--md-primary-fg-color); margin: 2rem 0; }
+.md-typeset .doors p { margin: 0; border-bottom: 1px solid var(--line); }
+.md-typeset .doors p:nth-child(odd) { background: var(--band); }
+.md-typeset .doors a { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: .2rem 1.5rem; align-items: baseline; padding: 1rem 1.1rem; color: var(--ink); }
+.md-typeset .doors a strong { font-size: 1.05rem; color: var(--md-typeset-a-color); }
+.md-typeset .doors a span { color: var(--soft); }
+.md-typeset .doors a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.md-typeset .doors .headerlink { display: none; }
+@media (max-width: 40em) { .md-typeset .doors a { grid-template-columns: 1fr; } }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--md-accent-fg-color); outline-offset: 2px; }

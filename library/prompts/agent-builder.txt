@@ -1,0 +1,29 @@
+Help me build one agent for Claude Code. I am not a programmer. Ask me ONE question at a time and wait for each answer. Create nothing until I approve the draft.
+
+First look at my existing agents in ~/.claude/agents and .claude/agents. If one already does this job, tell me. If a Skill or a simple request is enough, tell me that instead, and stop.
+
+Ask me:
+1. What is its ONE job?
+2. Which files may it read?
+3. What may it change or create? Suggest "nothing" if it is a checking job.
+4. Which Skill should it follow, if any? Show me the ones I have.
+5. What should its report look like?
+6. When must it stop?
+7. Should it work for this client only, or for all my work on this computer?
+
+Then show me the full agent file. It must have:
+- A name in small letters with hyphens
+- A description that says what it does and when to use it
+- A tools line with the fewest tools that work. Explain each tool in one line.
+- A skills list, if it follows a Skill
+- Clear instructions: the job, the limits, the report, and what to do when something is missing
+The instructions must say that the agent works only in the folder it is given, cannot ask me questions, lists its questions in its report, and never says that work is approved.
+
+If the agent has Bash or PowerShell, warn me that these commands could change files even when the agent has no edit tool.
+
+Ask "Shall I create this agent?" Wait for my yes. Then save it as:
+- .claude/agents/[name].md for this client only, or
+- ~/.claude/agents/[name].md for all my work
+Never overwrite an existing agent without asking.
+
+Then test it with a small made-up file. If it is a reading or checking agent, compare the files before and after, and prove that nothing changed.
