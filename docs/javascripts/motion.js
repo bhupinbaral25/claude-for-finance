@@ -141,6 +141,44 @@
     return { el: el('div', 'note', [el('b', 'dt', o.title)].concat(ls)), run: function (a) { ls.forEach(function (l) { a.show(l); if (o.ticks) a.tick(l); }); } };
   };
 
+  /* Chrome with a page, Claude's tab group and the side panel. */
+  screens.web = function (o) {
+    var L = window.LESSON_LABELS, tabs = el('div', 'wb-tabs'), group = id(el('div', 'wb-group', [el('b', '', 'Claude')]), 'group');
+    if (o.group !== false) tabs.appendChild(group);
+    (o.tabs || []).forEach(function (t, i) { (t[1] ? group : tabs).appendChild(id(el('span', 'wb-tab' + (t[2] ? ' on' : ''), t[0]), 'tab:' + i)); });
+    var puzzle = id(el('span', 'wb-ic', 'Extensions'), 'puzzle'), pin = id(el('span', 'wb-ic pin' + (o.pin === 'new' ? ' hid' : ''), 'Claude'), 'pin'), url = el('div', 'wb-url', [el('span', '', o.url || 'practice website')].concat(o.pin === false ? [] : [puzzle, pin]));
+    var g = o.page || {}, page = el('div', 'wb-page', [el('h4', '', g.title || '')]), fields = [];
+    if (g.table) { var tb = table(g.table); [].forEach.call(tb.children, function (tr, i) { id(tr, 'row:' + i); }); page.appendChild(tb); }
+    (g.lines || []).forEach(function (l, i) { page.appendChild(id(el('div', 'dl', l), 'line:' + i)); });
+    (g.fields || []).forEach(function (f, i) { var v = el('i', '', [el('span', 'typed', o.fill || g.empty ? '' : f[1])]); page.appendChild(id(el('div', 'wb-f', [el('span', '', f[0]), v]), 'field:' + i)); fields.push([v, f[1]]); });
+    if (g.button) page.appendChild(id(el('span', g.main ? 'btn' : 'wb-sub', g.button), 'button'));
+    var body = el('div', 'wb-body', [page]), menu, says = [], log, sent, card, inp, mode;
+    if (o.menu) { menu = el('div', 'menu wb-menu hid', o.menu.map(function (m, i) { return id(el('div', 'mi', m), 'menu:' + i); })); body.appendChild(menu); }
+    if (o.panel) {
+      log = el('div', 'app-log'); if (o.panel.type) { sent = el('div', 'you-say hid', o.panel.type); log.appendChild(sent); }
+      says = [].concat(o.panel.say || []).map(function (s) { var e = table(s) || el('div', 'say', s); e.classList.add('hid'); log.appendChild(e); return e; });
+      if (o.panel.card) { card = el('div', 'card hid', [el('b', '', o.panel.card[0]), el('p', '', o.panel.card[1]), id(el('span', 'btn', o.panel.card[2]), 'card')]); log.appendChild(card); }
+      inp = id(el('div', 'inp', [el('span', 'ghost', 'Write your message'), el('span', 'typed')]), 'box'); mode = id(el('span', 'wb-mode', o.panel.mode || L.chromeManual), 'mode');
+      body.appendChild(id(el('div', 'wb-panel', [log, el('div', 'app-box', [inp, el('div', 'row', [mode, id(el('span', 'send', o.panel.stop ? '\u25A0' : '\u2191'), 'send')])])]), 'panel'));
+    }
+    return { el: el('div', 'win web', [bar('Google Chrome'), tabs, url, body]), run: function (a) {
+      if (o.click) a.click(o.click);
+      if (menu) { a.show(menu); a.click('menu:' + (o.pick || 0)); a.hide(menu); }
+      if (o.pin === 'new') { a.show(pin); a.box(pin); }
+      if (o.join !== undefined) a.join('tab:' + o.join, group, o.tabs[o.join][0]);
+      if (o.leave !== undefined) a.leave('tab:' + o.leave);
+      if (o.setMode) { a.click('mode'); a.set('mode', o.setMode); a.box('mode'); }
+      if (sent) { a.type(inp, o.panel.type); a.click('send'); a.clear(inp); a.show(sent); a.think(log); }
+      if (o.red !== undefined) a.mark('line:' + o.red, 'red');
+      [].concat(o.read || []).forEach(function (n) { a.box(n); });
+      if (o.fill) fields.forEach(function (f) { a.type(f[0], f[1]); });
+      says.forEach(function (s) { a.show(s, 1); });
+      if (card) { a.show(card, 1); if (o.press !== false) a.click('card'); }
+      if (o.last) { a.click(o.last); }
+      [].concat(o.hl || []).forEach(function (n) { a.box(n); a.tick(n); });
+    } };
+  };
+
   screens.split = function (o) {
     var A = make(o[0]), B = make(o[1]); A.el.classList.add('half'); B.el.classList.add('half');
     return { el: el('div', 'split', [A.el, B.el]), run: function (a) { a.scope(A.el); A.run(a); if (o[2]) { a.scope(null); a.fly(A.el, B.el, o[2]); } a.scope(B.el); B.run(a); a.scope(null); } };
@@ -194,6 +232,9 @@
       mark: function (t, c) { t = f(t); cam(t); var o = { n: 0 }; tl.to(o, { n: 1, duration: .1, onUpdate: function () { t.classList.add(c); } }); hold(.35); },
       change: function (t, x, plain) { var e = f(t), s = e.querySelector('span') || e, o = { n: 0 }; tl.to(s, { opacity: 0, duration: .15 }); tl.to(o, { n: 1, duration: .05, onUpdate: function () { s.textContent = x; if (!plain) e.classList.add('chg'); } }); tl.to(s, { opacity: 1, duration: .2 }); hold(.3); },
       key: function (k) { badge(k, W / 2 - 50, H - 92, 'key big'); },
+      /* A tab moves into the group, or out of it. */
+      join: function (t, g, name) { var e = f(t), p = pos(e), q = pos(g), c = e.cloneNode(true); c.removeAttribute('data-m'); c.classList.add('flying'); P.cam.appendChild(c); tl.set(c, { x: p.x, y: p.y, opacity: 0 }, 0); go(e); tl.set(c, { opacity: 1 }).to(e, { opacity: 0, duration: .1 }).to(c, { x: q.x + q.w - 4, y: q.y + 5, duration: .8, ease: 'power2.inOut' }).to(cur, { x: q.x + q.w + 30, y: q.y + 20, duration: .8, ease: 'power2.inOut' }, '<'); a.text(c, name); var b = el('div', 'hbox'); P.cam.appendChild(b); b.style.width = q.w + p.w + 10 + 'px'; b.style.height = q.h + 6 + 'px'; tl.set(b, { x: q.x - 4, y: q.y - 1 }, 0).fromTo(b, { opacity: 0 }, { opacity: 1, duration: .3 }); hold(.4); },
+      leave: function (t) { go(t); tl.to(f(t), { x: 330, duration: .8, ease: 'power2.inOut' }).to(cur, { x: '+=330', duration: .8, ease: 'power2.inOut' }, '<'); hold(.3); },
       drag: function (from, to, keep) {
         var e = f(from), p = pos(from), q = pos(to), g = e.cloneNode(true); g.className += ' flying'; g.removeAttribute('data-m'); P.cam.appendChild(g); tl.set(g, { x: p.x, y: p.y, opacity: 0 }, 0); go(from);
         tl.set(g, { opacity: 1 }).to(e, { opacity: .25, duration: .1 }); var n = keep ? P.drops++ : 0, x = keep ? q.x + 14 + (n % 4) * 98 : q.cx - 40, y = keep ? q.y + 20 + Math.floor(n / 4) * 92 : q.cy - 30;
@@ -209,15 +250,17 @@
   function Player(host) {
     var self = this, sc = (window.LESSON_SCENES || {})[host.dataset.scene];
     if (!sc) { host.textContent = 'This animation is missing. Follow the written steps below.'; return; }
-    this.host = host; this.sc = sc; this.i = 0; this.speed = 1; this.mode = 'step'; this.tl = null; this.started = false;
+    this.host = host; this.sc = sc; this.i = 0; this.speed = 1; this.mode = 'all'; this.tl = null; this.started = false;
     var btn = function (t, label, fn, c) { var b = el('button', 'lm-b ' + (c || ''), t); b.type = 'button'; if (label) b.setAttribute('aria-label', label); b.addEventListener('click', fn); return b; };
     this.cursor = el('div', 'cursor'); this.cam = el('div', 'cam'); this.over = el('div', 'over'); this.stage = el('div', 'stage', [this.cam, this.over]); this.stage.setAttribute('aria-hidden', 'true');
-    this.big = btn('Play', 'Play the animation', function () { self.toggle(); }, 'lm-big');
+    this.big = el('div', 'lm-start', [
+      btn('Play the whole lesson', '', function () { self.setMode('all'); }, 'lm-big'),
+      btn('One step at a time', '', function () { self.setMode('step'); }, 'lm-one')]);
     this.view = el('div', 'lm-view', [this.stage, this.big]);
     this.fill = el('i'); this.cap = el('p', 'lm-cap'); this.cap.setAttribute('aria-live', 'polite'); this.kind = el('span', 'lm-kind'); this.count = el('span', 'lm-count');
     this.copy = btn('Copy this prompt', '', function () { copy(sc.steps[self.i][3].p, self.copy); }, 'lm-copy');
     this.playB = btn('Play', '', function () { self.toggle(); }, 'lm-main');
-    this.modes = ['step', 'all'].map(function (m) { return btn(m === 'step' ? 'Step by step' : 'Watch all', '', function () { self.setMode(m); }); });
+    this.modes = ['all', 'step'].map(function (m) { return btn(m === 'step' ? 'Step by step' : 'Watch all', '', function () { self.setMode(m); }); });
     this.speeds = [.5, 1, 1.5].map(function (s) { return btn(s + 'x', 'Speed ' + s, function () { self.setSpeed(s); }); });
     this.large = btn('Large view', '', function () { self.toggleLarge(); });
     this.list = el('ol', 'lm-list', sc.steps.map(function (s, k) { return el('li', '', [btn(s[1], '', function () { self.go(k, true); })]); }));
@@ -236,11 +279,11 @@
     });
     host.textContent = ''; host.appendChild(fig);
     this.ro = new ResizeObserver(function () { self.fit(); }); this.ro.observe(this.view);
-    this.fit(); this.setMode('step'); this.setSpeed(1); this.go(0, false);
+    this.fit(); this.setMode('all'); this.setSpeed(1); this.go(0, false); this.ready = true;
   }
   Player.prototype = {
     fit: function () { var w = this.view.clientWidth, h = w * H / W, z = w < 520 ? 1.75 : 1, k = w / W; this.view.style.height = h + 'px'; if (k === this.scale && z === this.zoom) return; this.scale = k; this.stage.style.transform = 'scale(' + k + ')'; var ch = z !== this.zoom; this.zoom = z; if (ch && this.tl) this.go(this.i, false); },
-    setMode: function (m) { this.mode = m; var s = this; this.modes.forEach(function (b, i) { b.setAttribute('aria-pressed', String((i ? 'all' : 'step') === s.mode)); }); },
+    setMode: function (m) { this.mode = m; var s = this; this.modes.forEach(function (b, i) { b.setAttribute('aria-pressed', String((i ? 'step' : 'all') === s.mode)); }); if (!this.ready || still.matches) return; clearTimeout(this.wait); if (!this.on && (m === 'all' || !this.started)) this.toggle(); else if (this.on && this.done) { if (m === 'all') this.go(this.i + 1, true); else { this.state(false); this.playB.textContent = 'Play next step'; } } },
     setSpeed: function (v) { this.speed = v; var s = this; this.speeds.forEach(function (b, i) { b.setAttribute('aria-pressed', String([.5, 1, 1.5][i] === s.speed)); }); if (this.tl) this.tl.timeScale(v * this.fitRate); },
     build: function () {
       var s = this.sc.steps[this.i], o = s[3], self = this; if (this.tl) this.tl.kill(); this.drops = 0;
@@ -255,7 +298,7 @@
       this.fitRate = d > 8 ? d / 8 : 1; tl.timeScale(this.speed * this.fitRate); this.seconds = d / this.fitRate;
     },
     go: function (n, play) {
-      if (n < 0 || n >= this.sc.steps.length) return; this.i = n; var s = this.sc.steps[n]; this.build();
+      if (n < 0 || n >= this.sc.steps.length) return; clearTimeout(this.wait); this.done = false; this.i = n; var s = this.sc.steps[n]; this.build();
       this.kind.textContent = KIND[s[0]]; this.kind.className = 'lm-kind k-' + s[0]; this.count.textContent = 'Step ' + (n + 1) + ' of ' + this.sc.steps.length; this.cap.textContent = s[2]; this.copy.style.visibility = s[3].p ? 'visible' : 'hidden'; this.copy.textContent = 'Copy this prompt';
       [].forEach.call(this.list.children, function (li, k) { li.firstChild.setAttribute('aria-current', k === n ? 'step' : 'false'); });
       if (still.matches) { this.end(); this.big.hidden = true; this.playB.hidden = true; this.modes.concat(this.speeds).forEach(function (b) { b.hidden = true; }); }
@@ -265,8 +308,8 @@
     end: function () { this.quiet = true; this.tl.progress(1); this.quiet = false; },
     play: function () { this.started = true; this.done = false; this.big.hidden = true; this.tl.play(); this.state(true); },
     state: function (on) { this.playB.textContent = on ? 'Pause' : 'Play'; this.on = on; },
-    toggle: function () { if (this.on) { this.tl.pause(); this.state(false); } else if (this.done) this.go(this.i + 1 < this.sc.steps.length ? this.i + 1 : 0, true); else this.play(); },
-    ended: function () { if (this.quiet || still.matches) return; this.state(false); this.done = true; var more = this.i + 1 < this.sc.steps.length; if (this.mode === 'all' && more && this.started) { var s = this; this.wait = setTimeout(function () { if (s.done && !s.dead) s.go(s.i + 1, true); }, 500 / this.speed); } else this.playB.textContent = more ? 'Play next step' : 'Watch again'; },
+    toggle: function () { if (this.on) { clearTimeout(this.wait); this.tl.pause(); this.state(false); } else if (this.done) this.go(this.i + 1 < this.sc.steps.length ? this.i + 1 : 0, true); else this.play(); },
+    ended: function () { if (this.quiet || still.matches) return; var more = this.i + 1 < this.sc.steps.length, next = this.mode === 'all' && more && this.started; this.state(next); this.done = true; if (next) { var s = this; this.wait = setTimeout(function () { if (s.done && !s.dead) s.go(s.i + 1, true); }, 500 / this.speed); } else this.playB.textContent = more ? 'Play next step' : 'Watch again'; },
     toggleLarge: function () { var on = this.fig.classList.toggle('large'); this.large.textContent = on ? 'Close large view' : 'Large view'; document.documentElement.classList.toggle('lm-lock', on); this.fig.focus(); },
     kill: function () { this.dead = true; clearTimeout(this.wait); if (this.tl) this.tl.kill(); if (this.ro) this.ro.disconnect(); document.documentElement.classList.remove('lm-lock'); }
   };

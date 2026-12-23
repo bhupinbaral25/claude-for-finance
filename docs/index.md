@@ -20,6 +20,8 @@ You know the work. This site shows you how to give it to Claude, check it quickl
 
 [**Download the folder script** <span>Double-click it to make a tidy client folder.</span>](folder-script.md)
 
+[**Work on a website** <span>Let Claude in Chrome read pages, copy tables and fill in forms while you watch.</span>](chrome/index.md)
+
 </div>
 
 ## The rule for every job
@@ -42,6 +44,7 @@ flowchart LR
 |---|---|---|
 | [Claude course](claude-course/index.md) | Working with Claude in the browser, the desktop app and Excel | 18 days, 2 hours each |
 | [Claude Code course](claude-code-course/index.md) | Running client folders from the terminal | 13 days, 2 hours each |
+| [Claude in Chrome](chrome/day-1.md) | Working on websites with the Chrome extension | 3 days, 2 hours each |
 
 Every lesson has an animation, the same steps in words, prompts to copy and a way to check the result.
 

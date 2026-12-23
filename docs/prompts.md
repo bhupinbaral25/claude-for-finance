@@ -223,6 +223,26 @@ Check that CHANGELOG.md has a line for each file we changed today.
 Then tell me in five lines where we stopped.
 ```
 
+## Work on a website
+
+These prompts are for [Claude in Chrome](chrome/index.md). Paste them into the side panel.
+
+### Website job blueprint
+
+You can also [fill it in with a form](chrome/blueprint.md#fill-in-the-form).
+
+```text
+--8<-- "prompts/chrome-blueprint.txt"
+```
+
+### Small website job
+
+```text
+--8<-- "prompts/chrome-short.txt"
+```
+
+See also the [eight ready examples](chrome/examples.md).
+
 ## Save the method
 
 ### Turn the finished job into a Skill
