@@ -1,6 +1,6 @@
 # Skill ideas
 
-32 jobs that finance teams repeat. Names in blue have a finished Skill on this site. For the others, use the [Skill builder](pattern-to-skill.md#skill-builder-prompt) and give it the line from the table.
+32 jobs that finance teams repeat. Underlined names have a finished Skill on this site. For the others, use the [Skill builder](pattern-to-skill.md#skill-builder-prompt) and give it the line from the table.
 
 **Easy:** try it this week. **Medium:** do the job once by hand with Claude first. **Advanced:** build it after the smaller Skills work.
 

@@ -41,6 +41,7 @@ Ask these one at a time:
 10. What must I never change?
 11. Who approves the work? Give me the role, not the name.
 12. Are the files masked, and do you have permission to use them with Claude? If the answer is no or not sure, do not open the files. Explain how to mask them, and continue with the setup only.
+13. Does this job happen on a website? If yes, ask which part. For that part, tell me to use Claude in Chrome with the prompt at https://bhupinbaral25.github.io/claude-for-finance/chrome/blueprint/ and tell me where to save the result in this folder. Do not open the website yourself. Never plan to use Claude on a bank page.
 
 STEP 3. EXTRA QUESTIONS WHEN JOINING MIDWAY
 Ask these one at a time:

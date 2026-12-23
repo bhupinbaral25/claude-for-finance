@@ -59,3 +59,13 @@ Press ++ctrl+f++ to search this page.
 | Get a second check | `Use the checker-agent. Do not fix anything.` | [Ready agents](skills-agents/ready-agents.md#checker-agent) |
 | Run the month with a team | `/month-end-team` | [Agents together](skills-agents/agents-together.md#the-month-end-team-skill) |
 
+## Claude in Chrome
+
+| I want to... | Copy this | Full lesson |
+|---|---|---|
+| Give Claude a tab | Drag the tab into Claude's coloured group. Then: `Which tabs can you see? Do not click anything.` | [The right tab](chrome/tabs.md) |
+| Remove a tab | Drag it out of the group, or right-click it and choose **Remove from group** | [The right tab](chrome/tabs.md#steps) |
+| Change the approval mode | Click the menu on the message box and choose **Manually approve** | [Set it up](chrome/setup.md#choose-the-approval-mode) |
+| Fill in the blueprint | Type in the form and copy the finished prompt | [Blueprint](chrome/blueprint.md#fill-in-the-form) |
+| Save a prompt | `Turn the job we just finished into a Skill called [name]. Show me the text before you save it.` | [Save and repeat](chrome/save-and-repeat.md) |
+| Stop Claude | Press **Stop** in the panel. Then close the tab. | [Stay safe](chrome/safety.md#hidden-instructions) |

@@ -1,13 +1,28 @@
-/* Auditor's working paper: bottle green, pale ledger bands, red pencil for warnings. */
+/* Auditor's working paper in black and white. Colour is kept for meaning: red is a warning, yellow is for you to decide. */
 :root, [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #14523f; --md-primary-fg-color--light: #2f7a61; --md-primary-fg-color--dark: #0d3b2d; --md-primary-bg-color: #fff; --md-primary-bg-color--light: #d8e8df;
-  --md-accent-fg-color: #1d6fa5; --md-accent-fg-color--transparent: #1d6fa51a; --md-typeset-a-color: #14614a;
-  --band: #edf5ef; --line: #c9dccf; --paper: #fff; --ink: #1c2b26; --soft: #56675f; --pencil: #b9332a; --pencil-bg: #fbeceb; --yel: #fff1a8; --blue: #1d5f91; --blue-bg: #e6f0f8; --win: #f6f9f7;
+  --md-primary-fg-color: #111; --md-primary-fg-color--light: #555; --md-primary-fg-color--dark: #000; --md-primary-bg-color: #fff; --md-primary-bg-color--light: #d6d6d6;
+  --md-accent-fg-color: #444; --md-accent-fg-color--transparent: #0000000f; --md-typeset-a-color: #111;
+  --band: #f4f4f4; --line: #d4d4d4; --paper: #fff; --ink: #161616; --soft: #5e5e5e; --pencil: #b9332a; --pencil-bg: #fbeceb; --yel: #fff1a8; --blue: #111; --blue-bg: #ededed; --win: #fafafa; --fill: #111; --on: #fff;
 }
 [data-md-color-scheme="slate"] {
-  --md-hue: 160; --md-primary-fg-color: #14523f; --md-primary-bg-color: #fff; --md-accent-fg-color: #7cc0ec; --md-typeset-a-color: #83d1b1; --md-default-bg-color: #121c18; --md-code-bg-color: #1b2923;
-  --band: #1b2a24; --line: #34493f; --paper: #17231e; --ink: #e4eee9; --soft: #a3b6ad; --pencil: #ff9a90; --pencil-bg: #40221f; --yel: #5c5017; --blue: #9accee; --blue-bg: #1b3345; --win: #1d2b25;
+  --md-hue: 0; --md-primary-fg-color: #000; --md-primary-bg-color: #fff; --md-accent-fg-color: #cfcfcf; --md-accent-fg-color--transparent: #ffffff14; --md-typeset-a-color: #fff;
+  --md-default-bg-color: #141414; --md-default-bg-color--light: #1414148a; --md-default-bg-color--lighter: #14141442; --md-default-bg-color--lightest: #14141412; --md-default-fg-color: #ececec; --md-default-fg-color--light: #b4b4b4; --md-default-fg-color--lighter: #6e6e6e; --md-default-fg-color--lightest: #333;
+  --md-code-bg-color: #1f1f1f; --md-code-fg-color: #e2e2e2; --md-footer-bg-color: #0a0a0a; --md-footer-bg-color--dark: #000;
+  --band: #1f1f1f; --line: #3d3d3d; --paper: #191919; --ink: #ececec; --soft: #ababab; --pencil: #ff9a90; --pencil-bg: #40221f; --yel: #5c5017; --blue: #fff; --blue-bg: #2b2b2b; --win: #212121; --fill: #f2f2f2; --on: #111;
 }
+[data-md-color-scheme="slate"] .md-header { box-shadow: 0 1px 0 var(--line); }
+/* Black links need a line, so that they can be seen in the text. */
+.md-content .md-typeset :is(p, li, td, th, summary) a:not(.md-button, .headerlink) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.md-content .md-typeset .doors p a:not(.md-button, .headerlink) { text-decoration: none; }
+.md-nav__link--active, .md-nav__item--active > .md-nav__link { font-weight: 700; }
+.md-typeset .md-button { border-color: var(--fill); color: var(--ink); } .md-typeset .md-button--primary { background: var(--fill); color: var(--on); }
+.md-typeset .md-button:hover, .md-typeset .md-button:focus { background: var(--soft); border-color: var(--soft); color: var(--paper); }
+/* Notes, tips and results are grey. Warnings keep their colour. */
+.md-typeset details:not([class]) > summary::before, .md-typeset .lm-words > summary::before { background: var(--ink); }
+.md-typeset :is(.admonition, details):is(.note, .tip, .success, .info, .question) { border-color: var(--soft); }
+.md-typeset :is(.note, .tip, .success, .info, .question) > :is(.admonition-title, summary) { background: var(--band); }
+.md-typeset :is(.note, .tip, .success, .info, .question) > :is(.admonition-title, summary)::before { background: var(--ink); }
+.md-typeset :is(.note, .tip, .success, .info, .question) > summary::after { color: var(--ink); }
 body, .md-typeset, input { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif; }
 code, pre, kbd { font-family: "Cascadia Mono", Consolas, Menlo, monospace !important; }
 .md-typeset { font-size: .82rem; line-height: 1.65; }
@@ -15,15 +30,15 @@ code, pre, kbd { font-family: "Cascadia Mono", Consolas, Menlo, monospace !impor
 .md-typeset h2 { font-weight: 650; font-size: 1.3rem; margin-top: 2.2em; }
 .md-typeset h3 { font-weight: 650; }
 /* Prompts wrap, so that a long line can be read without scrolling. */
-.md-typeset .language-text pre > code, .md-typeset .language-markdown pre > code { white-space: pre-wrap; overflow-wrap: anywhere; }
-.md-typeset .language-text pre > code { font-family: inherit !important; font-size: .78rem; line-height: 1.6; background: var(--blue-bg); padding-right: 3rem; }
+.md-typeset :is(.language-text, .language-markdown) pre > code, .md-typeset pre > code:is(.language-text, .language-markdown) { white-space: pre-wrap; overflow-wrap: anywhere; }
+.md-typeset .language-text pre > code, .md-typeset pre > code.language-text { font-family: inherit !important; font-size: .78rem; line-height: 1.6; background: var(--blue-bg); padding-right: 3rem; }
 .md-typeset table:not([class]) { font-size: .74rem; border-color: var(--line); }
 .md-typeset table:not([class]) tbody tr:nth-child(odd) { background: var(--band); }
 .md-typeset table:not([class]) th { min-width: 5rem; }
 .md-typeset table:not([class]) code { word-break: normal; overflow-wrap: anywhere; }
 .md-typeset details > .highlight pre { max-height: 30rem; }
 /* Home: a ledger of doors, not cards. */
-.md-typeset .doors { border-top: 2px solid var(--md-primary-fg-color); margin: 2rem 0; }
+.md-typeset .doors { border-top: 2px solid var(--fill); margin: 2rem 0; }
 .md-typeset .doors p { margin: 0; border-bottom: 1px solid var(--line); }
 .md-typeset .doors p:nth-child(odd) { background: var(--band); }
 .md-typeset .doors a { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; gap: .2rem 1.5rem; align-items: baseline; padding: 1rem 1.1rem; color: var(--ink); }
@@ -33,3 +48,14 @@ code, pre, kbd { font-family: "Cascadia Mono", Consolas, Menlo, monospace !impor
 .md-typeset .doors .headerlink { display: none; }
 @media (max-width: 40em) { .md-typeset .doors a { grid-template-columns: 1fr; } }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--md-accent-fg-color); outline-offset: 2px; }
+/* Blueprint form and practice form */
+.cf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .9rem 1.2rem; }
+.cf label, .pf label { display: flex; flex-direction: column; gap: .15rem; font-size: .76rem; }
+.cf small { color: var(--soft); overflow-wrap: anywhere; } .cf label input, .cf label textarea { margin-top: auto; }
+.cf input, .cf textarea, .pf input, .pf textarea, .pf select { font: inherit; font-size: .8rem; color: var(--ink); background: var(--paper); border: 1px solid var(--soft); border-radius: 4px; padding: .45rem .6rem; width: 100%; box-sizing: border-box; }
+.cf input::placeholder, .cf textarea::placeholder { color: var(--soft); opacity: 1; }
+.cf input:focus, .cf textarea:focus, .pf input:focus, .pf textarea:focus, .pf select:focus { outline: 3px solid var(--md-accent-fg-color); outline-offset: 1px; }
+.cf-row { display: flex; flex-wrap: wrap; gap: .6rem; margin: .6rem 0; }
+.md-typeset .cf-out { white-space: pre-wrap; overflow-wrap: anywhere; font-family: inherit !important; font-size: .78rem; background: var(--blue-bg); padding: 1rem; border-radius: 4px; max-height: 32rem; overflow: auto; }
+.md-typeset .cf-out mark { background: var(--yel); color: inherit; box-shadow: none; } .md-typeset .cf-out mark.on { background: transparent; font-weight: 650; color: var(--blue); }
+.pf { display: grid; gap: .8rem; max-width: 26rem; } .pf button { justify-self: start; }

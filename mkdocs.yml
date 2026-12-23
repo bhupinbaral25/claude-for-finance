@@ -40,7 +40,7 @@ markdown_extensions:
   - toc: {permalink: true}
   - pymdownx.details
   - pymdownx.keys
-  - pymdownx.highlight: {anchor_linenums: false, use_pygments: true}
+  - pymdownx.highlight: {anchor_linenums: false, use_pygments: true, pygments_lang_class: true}
   - pymdownx.inlinehilite
   - pymdownx.tabbed: {alternate_style: true}
   - pymdownx.tasklist: {custom_checkbox: true, clickable_checkbox: true}
@@ -51,7 +51,7 @@ markdown_extensions:
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
 extra_css: [stylesheets/site.css, stylesheets/motion.css]
-extra_javascript: [assets/gsap.min.js, javascripts/motion-scenes.js, javascripts/motion.js]
+extra_javascript: [assets/gsap.min.js, javascripts/motion-scenes.js, javascripts/motion.js, javascripts/chrome-form.js]
 validation:
   nav: {omitted_files: warn, not_found: warn, absolute_links: warn}
   links: {not_found: warn, anchors: warn, absolute_links: warn, unrecognized_links: warn}
@@ -113,6 +113,24 @@ nav:
       - "Day 11. Find your patterns": claude-code-course/day-11.md
       - "Day 12. Build a Skill and an agent": claude-code-course/day-12.md
       - "Day 13. Run a small team": claude-code-course/day-13.md
+  - Claude in Chrome:
+      - chrome/index.md
+      - Set it up: chrome/setup.md
+      - Give Claude the right tab: chrome/tabs.md
+      - Prompt blueprint: chrome/blueprint.md
+      - Ready examples: chrome/examples.md
+      - Stay safe: chrome/safety.md
+      - Save and repeat: chrome/save-and-repeat.md
+      - Use it with Claude Code: chrome/with-claude-code.md
+      - "Day 1. Share one tab and copy a table": chrome/day-1.md
+      - "Day 2. Fill in the blueprint and a form": chrome/day-2.md
+      - "Day 3. Save the job, recover and finish a project": chrome/day-3.md
+      - Practice pages:
+          - chrome/practice/index.md
+          - Notices: chrome/practice/notices.md
+          - Data table: chrome/practice/data-table.md
+          - Company directory: chrome/practice/companies.md
+          - Form: chrome/practice/form.md
   - Help:
       - I forgot how to: i-forgot.md
       - When something goes wrong: when-something-goes-wrong.md

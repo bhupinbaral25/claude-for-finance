@@ -50,7 +50,7 @@ Use your own kind of file in each class. The steps in Claude do not change.
 4.  **20 minutes:** compare Claude's result with one you know is right.
 5.  **10 minutes:** save the request or Skill, and write down the time taken.
 
-If you learn alone, watch the animation first in "Watch all" mode. Then switch to "Step by step" and do each step in Claude.
+If you learn alone, click "Play the whole lesson" first. It runs from start to finish without stopping. Then choose "Step by step" and do each step in Claude.
 
 ## What Claude can do today
 
