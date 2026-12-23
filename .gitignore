@@ -6,4 +6,3 @@ __pycache__/
 .cache/
 .claude/settings.local.json
 # Private course notes. Do not publish.
-source/
